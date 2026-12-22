@@ -44,8 +44,10 @@ class BreachCard extends IlCard {
     }
     if (this._config.details === false || !titles.length || typeof fetch !== "function") return;
     const key = titles.join("|");
-    if (key === this._asked) return;
+    // Asked again after an hour: the network was down, or the breach was too new for the list.
+    if (key === this._asked && Date.now() - this._askedAt < 60 * IL_MIN) return;
     this._asked = key;
+    this._askedAt = Date.now();
     brCatalogue(titles, Date.now()).then((rows) => {
       this._catalogue = rows;
       this._again();
@@ -53,17 +55,25 @@ class BreachCard extends IlCard {
   }
 
   // Written over what is stored now: another device may have ticked something since.
-  async _note(key, change) {
+  // One after the other: two breaches handled in a row are both kept.
+  _note(key, change) {
     const own = { ...this._notes?.[key], ...change };
+    this._own = { ...this._own, [key]: own };
     this._notes = { ...this._notes, [key]: own };
     this._again();
+    if (!this._hass.callWS) return;
+    this._writing = (this._writing || Promise.resolve()).then(() => this._write(key, own));
+    return this._writing;
+  }
+
+  async _write(key, own) {
     const h = this._hass;
-    if (!h.callWS) return;
     try {
       const now = await h.callWS({ type: "frontend/get_user_data", key: BR_NOTES });
       const value = { ...now?.value, [key]: own };
       await h.callWS({ type: "frontend/set_user_data", key: BR_NOTES, value });
-      this._notes = value;
+      // What was ticked here meanwhile is still to be written.
+      this._notes = { ...value, ...this._own };
       this._failed = false;
     } catch {
       this._failed = true;

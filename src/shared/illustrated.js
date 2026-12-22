@@ -235,8 +235,8 @@ export class IlCard extends RcCard {
     .fold { all: unset; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; width: calc(100% - 4px); min-height: 28px; margin: 0 2px; border-radius: 6px; }
     .fb { margin-top: 6px; }
     /* Actions: outlined, never filled. */
-    .btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 8px; }
-    .btn { all: unset; flex: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 12px; box-sizing: border-box; border-radius: 999px;
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn { all: unset; flex: 1 1 auto; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 12px; box-sizing: border-box; border-radius: 999px;
            font-size: 12px; font-weight: 500; color: var(--primary-text-color); background: transparent; white-space: nowrap;
            border: 1px solid color-mix(in srgb, var(--primary-text-color) 18%, transparent); }
     .btn ha-icon { --mdc-icon-size: 16px; }

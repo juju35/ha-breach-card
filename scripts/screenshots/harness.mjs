@@ -13,7 +13,7 @@ const cardJs = () => (bundle ??= readFileSync(`${root}dist/ha-breach-card.js`, "
 // Every mdi:* icon the cards or the mock data can use, as SVG paths for the <ha-icon> stand-in.
 export const iconsFor = (extra) => {
   const icons = {};
-  for (const name of new Set([...cardJs().match(/mdi:[a-z0-9-]+/g), ...extra])) {
+  for (const name of new Set([...cardJs().match(/mdi:[a-z0-9-]+/g), ...(readFileSync(`${root}scripts/screenshots/mock.mjs`, "utf8").match(/mdi:[a-z0-9-]+/g) || []), ...extra])) {
     const key = `mdi${name.slice(4).replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase())}`;
     if (mdi[key]) icons[name.slice(4)] = mdi[key];
   }

@@ -155,3 +155,23 @@ test("a name from the YAML or a title from the sensor is never read as HTML", as
   const card = await make("breach-card", { history: "open", title: "<b>x</b>", aliases: [{ entity: "sensor.a", name: "<i>y</i>" }] }, hass);
   assert.doesNotMatch(html(card), /<img|<b>x|<i>y/);
 });
+
+test("two breaches handled in a row are both kept", async () => {
+  const hass = makeHass({ sensors: [sensor("sensor.breaches_a", "a@example.com", [["Fitness App", 2], ["Game Portal", 3]])] });
+  const card = await make("breach-card", {}, hass);
+  card._note("sensor.breaches_a|Fitness App", { done: NOW });
+  card._note("sensor.breaches_a|Game Portal", { done: NOW });
+  await settle();
+  assert.deepEqual(Object.keys(hass.stored["breach-card"]).sort(), ["sensor.breaches_a|Fitness App", "sensor.breaches_a|Game Portal"]);
+});
+
+test("a class of data that only holds the letters of another is not taken for it", () => {
+  assert.deepEqual(json(br.brKinds(["Political opinions", "Shipping addresses"])).kinds, []);
+  assert.deepEqual(json(br.brKinds(["PINs", "Passwords"])).kinds, ["password"]);
+});
+
+test("a sensor without a name does not give the address away", () => {
+  const hass = makeHass();
+  const aliases = [{ entity: "sensor.breaches_kim_example_com" }];
+  assert.equal(br.brDiscover(hass, { aliases, only_aliases: true })[0].name, "k•••");
+});

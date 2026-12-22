@@ -30,7 +30,8 @@ export const brDiscover = (hass, config) => {
     .filter((id) => !byId.get(id)?.hide)
     .map((id) => {
       const own = byId.get(id) || {};
-      const label = String(hass.states[id]?.attributes?.friendly_name || id.slice(id.indexOf(".") + 1)).replace(/^breaches\s+/i, "");
+      // Without a name, the entity's id is the address too: only its first letter is shown.
+      const label = String(hass.states[id]?.attributes?.friendly_name || id.slice(id.indexOf(".") + 1).replace(/^(breaches_)?(.).*$/, "$2•••")).replace(/^breaches\s+/i, "");
       return { id, name: own.name || (/@/.test(label) ? brMask(label) : label), icon: own.icon || "mdi:account" };
     });
 };
@@ -45,7 +46,7 @@ export const brList = (st, tz) =>
 
 // What leaked, from the most to the least serious: [key, icon, colour, the catalogue's data classes].
 export const BR_CLASSES = [
-  ["password", "mdi:form-textbox-password", "red", /password|security question|pin/i],
+  ["password", "mdi:form-textbox-password", "red", /password|security question|\bpins?\b/i],
   ["bank", "mdi:credit-card-outline", "red", /credit card|bank|payment|financial/i],
   ["id", "mdi:card-account-details-outline", "red", /passport|social security|government|driver|national id/i],
   ["email", "mdi:email-outline", "amber", /email address/i],
