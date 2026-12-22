@@ -1,7 +1,7 @@
 // Renders the breach cards with mock addresses and breaches, and saves the README screenshots.
 // Usage: npm install && npm run build && node scripts/screenshots/breach.mjs
-// Renders breach-new, breach-ok, breach-history, breach-narrow, breach-mini-new and breach-mini-ok, each with its
-// -dark twin (the GIFs: animations.mjs).
+// Renders breach-new, breach-ok, breach-history, breach-narrow, breach-mini-new, breach-mini-ok and
+// breach-mini-zoom, each with its -dark twin (the GIFs: animations.mjs).
 import { pair, shoot } from "./harness.mjs";
 import { pageScript, setup } from "./mock.mjs";
 
@@ -14,4 +14,4 @@ await shoot({
   setup,
   ws: pageScript(),
 });
-await shoot({ prefix: "breach-mini", tag: "breach-mini-card", shots: [...still("new", { scene: "new" }), ...still("ok", { scene: "ok" })], setup, ws: pageScript() });
+await shoot({ prefix: "breach-mini", tag: "breach-mini-card", shots: [...still("new", { scene: "new" }), ...still("ok", { scene: "ok" }), ...still("zoom", { scene: "new", open: ".zoom" })], setup, ws: pageScript() });

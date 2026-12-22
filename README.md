@@ -23,7 +23,11 @@ An illustrated Lovelace card for **data breaches**: who is concerned in the fami
 | Card | Type | What it shows |
 |---|---|---|
 | [Breaches](#screenshots) | `custom:breach-card` | A new breach first, with what leaked and the steps to take, then one line per address, and the history. |
-| [Breaches mini](#screenshots) | `custom:breach-mini-card` | The new breaches, the steps left and the total, with a zoom to the full card. |
+| [Breaches mini](#breaches-mini) | `custom:breach-mini-card` | The new breaches, the steps left and the total, with a zoom to the full card. |
+
+| A new breach | All clear |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-new.png" alt="A new breach" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-ok.png" alt="All clear" width="400"> |
 
 ## Features
 
@@ -129,6 +133,15 @@ type: custom:breach-mini-card
 
 Both cards take every option; the mini card uses the ones of its sections once zoomed in. Only `zoom` is its own.
 
+Each item of `aliases` names an address:
+
+| Key | Description |
+|---|---|
+| `entity` | The sensor of the address (`sensor.breaches_…`), or any sensor with the same attributes |
+| `name` | The name shown in place of the mask |
+| `icon` | Its icon |
+| `hide` | `true`: left out |
+
 ### A notification when a breach is new
 
 A card only shows while it is open: for a message on the phone, an automation next to it.
@@ -149,20 +162,14 @@ automation:
 
 ## Screenshots
 
-| A new breach | All clear |
-|---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-new.png" alt="A new breach" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-ok.png" alt="All clear" width="400"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-new-dark.png" alt="A new breach, dark" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-ok-dark.png" alt="All clear, dark" width="400"> |
-
 | History | Narrow |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-history.png" alt="History" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-narrow.png" alt="Narrow" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-history-dark.png" alt="History, dark" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-narrow-dark.png" alt="Narrow, dark" width="400"> |
 
-| Mini, a new breach | Mini, all clear |
+| A new breach, dark | All clear, dark |
 |---|---|
-| <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-mini-new.png" alt="Mini, a new breach" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-mini-ok.png" alt="Mini, all clear" width="320"> |
-| <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-mini-new-dark.png" alt="Mini, a new breach, dark" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-mini-ok-dark.png" alt="Mini, all clear, dark" width="320"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-new-dark.png" alt="A new breach, dark" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-ok-dark.png" alt="All clear, dark" width="400"> |
 
 ### Animations
 
@@ -171,6 +178,15 @@ automation:
 | Letters | Letters, dark |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-letters.gif" alt="Letters" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-letters-dark.gif" alt="Letters, dark" width="400"> |
+
+### Breaches mini
+
+The count of what is new, the steps left and the total. The button at the top right opens the full card in place; a second press folds it back.
+
+| A new breach | All clear | Zoomed in |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-mini-new.png" alt="A new breach" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-mini-ok.png" alt="All clear" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-mini-zoom.png" alt="Zoomed in" width="320"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-mini-new-dark.png" alt="A new breach, dark" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-mini-ok-dark.png" alt="All clear, dark" width="320"> | <img src="https://raw.githubusercontent.com/juju35/ha-breach-card/main/screenshots/breach-mini-zoom-dark.png" alt="Zoomed in, dark" width="320"> |
 
 ## How it works
 
