@@ -146,7 +146,8 @@ export const writeIfChanged = async (page, path, png) => {
     const same = await page.evaluate(
       async ([a, b]) => {
         const pixels = async (b64) => {
-          const blob = await (await fetch(`data:image/png;base64,${b64}`)).blob();
+          // Not through fetch: the page answers it with the mock catalogue
+          const blob = new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], { type: "image/png" });
           const bmp = await createImageBitmap(blob, { colorSpaceConversion: "none", premultiplyAlpha: "none" });
           const ctx = new OffscreenCanvas(bmp.width, bmp.height).getContext("2d");
           ctx.drawImage(bmp, 0, 0);
