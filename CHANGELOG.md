@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.0.0 - 2026-12-22
+
+### Features
+- **Breach Card** (`custom:breach-card`): the data breaches of the family's addresses, from Have I Been Pwned. A new breach comes first, with **what leaked** and the **steps to take**, to tick one by one; then *Mark as handled* or *Remind me in a week*, kept by Home Assistant on every device.
+- **Addresses never shown**: a name for each one, or a mask.
+- **History**, foldable: the years of the breaches, one line per address, and the list.
+- **Illustrated header**: a study and its safe, closed when all is handled, open with its letters escaping when a breach is new; night with a dark theme.
+- **Breach Mini Card** (`custom:breach-mini-card`): the new breaches, the steps left and the total, with a zoom to the full card.
+- Visual editor for both cards, light and dark themes, 22 languages.
