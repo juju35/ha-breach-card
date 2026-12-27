@@ -3,6 +3,7 @@
 // sections, the formats and the styles. A card gives its scene (`_scene`), its icon (`static icon`) and its states.
 import { RcCard } from "./base-card.js";
 import { rcEsc, rcT } from "./helpers.js";
+import { rcOn } from "./in-place-redraw.js";
 
 export const IL_MIN = 60 * 1000;
 // The dates ("in 2 days") and the alerts are read again every minute.
@@ -199,7 +200,7 @@ export class IlCard extends RcCard {
   }
 
   _bindClicks(root, sel, fn) {
-    for (const b of root.querySelectorAll(sel) || []) b.addEventListener("click", () => fn(b.dataset));
+    for (const b of root.querySelectorAll(sel) || []) rcOn(b, "click", () => fn(b.dataset));
   }
 
   _bindAfter(root) {
