@@ -1,6 +1,6 @@
 {
   "name": "ha-breach-card",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Lovelace card for data breaches in Home Assistant: who is concerned in the family, what leaked, what to do and the history, from Have I Been Pwned",
   "repository": {
     "type": "git",
