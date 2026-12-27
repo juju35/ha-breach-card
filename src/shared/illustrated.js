@@ -3,6 +3,7 @@
 // sections, the formats and the styles. A card gives its scene (`_scene`), its icon (`static icon`) and its states.
 import { RcCard } from "./base-card.js";
 import { rcEsc, rcT } from "./helpers.js";
+import { rcOn } from "./in-place-redraw.js";
 
 export const IL_MIN = 60 * 1000;
 // The dates ("in 2 days") and the alerts are read again every minute.
@@ -150,8 +151,21 @@ export class IlCard extends RcCard {
       </div>`;
   }
 
-  // The status pill's place, on the banner and on the classic header (see ilPlacePill).
+  // A pill on a line of its own leaves it for a moment to be measured: the card keeps the height it had before the
+  // drawing meanwhile, or a page scrolled to its end would move up.
   _fitPill() {
+    const { style } = this;
+    if (style) style.minHeight = `${this._fitHeight || 0}px`;
+    // The mini card's zoom button takes its room on the title's row: there before the pill is measured.
+    this._addZoom?.();
+    this._measurePill();
+    if (!style) return;
+    style.minHeight = "";
+    this._fitHeight = this.offsetHeight;
+  }
+
+  // The status pill's place, on the banner and on the classic header (see ilPlacePill).
+  _measurePill() {
     for (const row of this.shadowRoot?.querySelectorAll?.(".trow") || []) {
       const banner = row.closest(".banner");
       ilPlacePill(banner || row.closest(".head"), row, banner?.querySelector(".ground"));
@@ -186,7 +200,7 @@ export class IlCard extends RcCard {
   }
 
   _bindClicks(root, sel, fn) {
-    for (const b of root.querySelectorAll(sel) || []) b.addEventListener("click", () => fn(b.dataset));
+    for (const b of root.querySelectorAll(sel) || []) rcOn(b, "click", () => fn(b.dataset));
   }
 
   _bindAfter(root) {
